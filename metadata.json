@@ -1,0 +1,6 @@
+{
+  "name": "MeritLedger",
+  "description": "Structured, evidence-based AI resume screening and candidate evaluation workbench.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
