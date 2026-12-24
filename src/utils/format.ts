@@ -1,100 +1,104 @@
 import type {
-  CandidateCategory,
-  CandidateEvaluation,
+  CandidateClassification,
+  CandidateRecord,
   MatchStatus,
   RecruiterRecommendation,
-} from "../types/screening.ts";
+} from "../types/app";
 
-export function displayCandidateName(
-  candidate: CandidateEvaluation,
+export function formatCandidateLabel(
+  fullName: string,
+  indexOrRank: number,
   blindMode: boolean
 ): string {
   if (blindMode) {
-    return `Candidate #${candidate.rank}`;
+    return `Candidate ${String(indexOrRank).padStart(2, "0")}`;
   }
-  return candidate.overview.candidateName;
+  return fullName && fullName !== "Not Provided"
+    ? fullName
+    : `Candidate ${String(indexOrRank).padStart(2, "0")}`;
 }
 
-export function displayContactValue(value: string, blindMode: boolean): string {
-  if (blindMode) {
-    return "Masked in blind review";
+export function formatLocationSummary(candidate: CandidateRecord): string {
+  const parts = [candidate.city, candidate.state, candidate.country].filter(
+    (p) => p && p !== "Not Provided"
+  );
+  if (parts.length > 0) return parts.join(", ");
+  if (candidate.currentLocation && candidate.currentLocation !== "Not Provided") {
+    return candidate.currentLocation;
   }
-  return value && value.trim() ? value : "Not provided";
+  return "Not Provided";
 }
 
-export function categoryTextClass(category: CandidateCategory): string {
-  switch (category) {
+export function classificationTextClass(classification: CandidateClassification): string {
+  switch (classification) {
     case "Excellent Match":
-      return "text-[#166534]";
+      return "text-emerald-700";
     case "Good Match":
-      return "text-[#1D4ED8]";
+      return "text-sky-700";
     case "Partial Match":
-      return "text-[#B45309]";
+      return "text-amber-700";
     case "Low Match":
-      return "text-[#B91C1C]";
+      return "text-rose-700";
   }
 }
 
-export function categoryBarClass(category: CandidateCategory): string {
-  switch (category) {
-    case "Excellent Match":
-      return "bg-[#166534]";
-    case "Good Match":
-      return "bg-[#1D4ED8]";
-    case "Partial Match":
-      return "bg-[#B45309]";
-    case "Low Match":
-      return "bg-[#B91C1C]";
+export function recommendationTextClass(recommendation: RecruiterRecommendation): string {
+  switch (recommendation) {
+    case "Shortlist":
+      return "text-emerald-700 font-semibold";
+    case "Further Review":
+      return "text-sky-700 font-semibold";
+    case "Hold":
+      return "text-amber-700 font-semibold";
+    case "Not Recommended":
+      return "text-rose-700 font-semibold";
   }
-}
-
-export function scoreBarClass(score: number): string {
-  if (score >= 85) return "bg-[#166534]";
-  if (score >= 70) return "bg-[#1D4ED8]";
-  if (score >= 50) return "bg-[#B45309]";
-  return "bg-[#B91C1C]";
 }
 
 export function matchStatusTextClass(status: MatchStatus): string {
   switch (status) {
     case "Match":
-      return "text-[#166534]";
+      return "text-emerald-700 font-medium";
     case "Partial":
-      return "text-[#B45309]";
+      return "text-amber-700 font-medium";
     case "Not Evidenced":
-      return "text-[#B91C1C]";
+      return "text-slate-500 font-medium";
   }
 }
 
-export function recommendationTextClass(rec: RecruiterRecommendation): string {
-  switch (rec) {
-    case "Shortlist":
-      return "text-[#166534]";
-    case "Further Review":
-      return "text-[#1D4ED8]";
-    case "Hold":
-      return "text-[#B45309]";
-    case "Not Recommended":
-      return "text-[#B91C1C]";
-  }
-}
-
-export function formatTimestamp(iso: string): string {
-  try {
-    const date = new Date(iso);
-    return date.toLocaleString(undefined, {
-      month: "short",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  } catch {
-    return iso;
-  }
+export function scoreBarColor(score: number): string {
+  if (score >= 85) return "bg-emerald-600";
+  if (score >= 70) return "bg-sky-600";
+  if (score >= 50) return "bg-amber-500";
+  return "bg-rose-500";
 }
 
 export function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+export function formatDateTime(iso: string | null | undefined): string {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleString(undefined, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+export function formatDateShort(iso: string | null | undefined): string {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
 }
