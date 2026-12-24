@@ -20,7 +20,6 @@ export async function generateJobExcelBuffer(
   rows: ScreeningResultWithCandidate[]
 ): Promise<Buffer> {
   const wb = new ExcelJS.Workbook();
-  wb.creator = "MeritLedger";
   wb.created = new Date();
 
   // Sheet 1: Candidate Ranking
@@ -141,7 +140,7 @@ export async function generateJobPdfBuffer(
     doc.on("end", () => resolve(Buffer.concat(chunks)));
     doc.on("error", reject);
 
-    doc.fontSize(20).fillColor("#0F2942").text("MeritLedger — Candidate Shortlist Report");
+    doc.fontSize(20).fillColor("#0F2942").text("Candidate Shortlist Report");
     doc.moveDown(0.3);
     doc.fontSize(12).fillColor("#334155").text(`Role: ${job.title}`);
     doc

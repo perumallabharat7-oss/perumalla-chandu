@@ -238,7 +238,7 @@ function WorkspaceApp() {
   if (authLoading) {
     return (
       <div className="min-h-screen bg-[#F7F8FA] flex items-center justify-center text-sm text-slate-500">
-        Loading MeritLedger...
+        Loading...
       </div>
     );
   }
@@ -273,11 +273,10 @@ function WorkspaceApp() {
     <div className="min-h-screen bg-[#F7F8FA] flex text-slate-900">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:flex-col w-60 shrink-0 bg-white border-r border-[#E2E6EC] h-screen sticky top-0 print:hidden">
-        <div className="h-14 px-5 border-b border-[#E2E6EC] flex items-center gap-2.5">
+        <div className="h-14 px-5 border-b border-[#E2E6EC] flex items-center">
           <div className="w-7 h-7 bg-[#0F2942] text-white flex items-center justify-center rounded-sm shrink-0">
             <ShieldCheck className="w-4 h-4" />
           </div>
-          <span className="text-base font-bold tracking-tight text-[#0F2942]">MeritLedger</span>
         </div>
 
         <nav className="flex-1 py-4 px-3 space-y-0.5 overflow-y-auto">
@@ -327,11 +326,8 @@ function WorkspaceApp() {
           />
           <aside className="relative w-64 max-w-[80vw] bg-white h-full border-r border-[#E2E6EC] flex flex-col z-10">
             <div className="h-14 px-4 border-b border-[#E2E6EC] flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="w-7 h-7 bg-[#0F2942] text-white flex items-center justify-center rounded-sm">
-                  <ShieldCheck className="w-4 h-4" />
-                </div>
-                <span className="text-base font-bold text-[#0F2942]">MeritLedger</span>
+              <div className="w-7 h-7 bg-[#0F2942] text-white flex items-center justify-center rounded-sm">
+                <ShieldCheck className="w-4 h-4" />
               </div>
               <button
                 type="button"

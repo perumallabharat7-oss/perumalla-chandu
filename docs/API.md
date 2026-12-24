@@ -1,4 +1,4 @@
-# MeritLedger REST API Documentation
+# REST API Documentation
 
 All protected endpoints require a valid opaque Bearer token returned by `POST /api/auth/setup` or `POST /api/auth/login`:
 

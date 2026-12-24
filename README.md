@@ -1,6 +1,4 @@
-# MeritLedger — AI Resume Screening & Candidate Management System
-
-MeritLedger is a full-stack recruitment screening workspace built with React, TypeScript, Tailwind CSS v4, Node.js, and Express. It extracts structured requirements from Job Descriptions, parses batch PDF/DOCX/TXT resumes (up to 100 per submission), evaluates candidates using an evidence-based weighted scoring rubric, and exports formatted Excel, PDF, and CSV shortlist reports.
+A full-stack recruitment screening workspace built with React, TypeScript, Tailwind CSS v4, Node.js, and Express. It extracts structured requirements from Job Descriptions, parses batch PDF/DOCX/TXT resumes (up to 100 per submission), evaluates candidates using an evidence-based weighted scoring rubric, and exports formatted Excel, PDF, and CSV shortlist reports.
 
 ## Key Features
 

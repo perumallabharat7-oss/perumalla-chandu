@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { AlertCircle, ArrowRight, Lock, ShieldCheck } from "lucide-react";
+import { AlertCircle, ArrowRight, Lock } from "lucide-react";
 import type { AuthStatusResponse } from "../types/app";
 import { api, type AuthSessionUser } from "../lib/api";
 
@@ -55,16 +55,6 @@ export function LoginView({ authStatus, onAuthenticated }: LoginViewProps) {
   return (
     <div className="min-h-screen bg-[#F7F8FA] flex flex-col justify-center items-center px-4 py-12">
       <div className="w-full max-w-[440px]">
-        <div className="mb-8 flex items-center gap-3">
-          <div className="w-9 h-9 bg-[#0F2942] flex items-center justify-center text-white rounded-sm">
-            <ShieldCheck className="w-5 h-5" />
-          </div>
-          <div>
-            <h1 className="text-xl font-bold tracking-tight text-[#0F2942]">MeritLedger</h1>
-            <p className="text-xs text-slate-500">AI Resume Screening & Candidate Management</p>
-          </div>
-        </div>
-
         <div className="bg-white border border-[#E2E6EC] rounded-sm p-8">
           <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-500 mb-2">
             <Lock className="w-3.5 h-3.5" />
